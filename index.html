@@ -733,7 +733,25 @@ body{
   .demo-disclosure{font-size:10px;padding:9px 10px}
 }
 </style>
-</head>
+<style id="gmd-demo-disclosure-bottom">
+/* Demo disclosure relocated below the application footer to preserve the working viewport. */
+.demo-disclosure{
+  order:99;
+  margin:0!important;
+  padding:7px clamp(12px,2vw,24px)!important;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(245,158,11,.075)!important;
+  border-top:1px solid rgba(245,158,11,.20)!important;
+  border-bottom:0!important;
+  color:#c9b98f!important;
+  font-size:9px!important;
+  line-height:1.35!important;
+}
+.demo-disclosure strong{color:#e7c77e!important}
+.demo-disclosure-icon{font-size:13px!important}
+</style></head>
 <body><section aria-label="Bienvenida a GMD Machine Passport" class="gmd-welcome" id="gmd-welcome"><div class="welcome-inner"><img alt="GMD Engineering Solutions" class="welcome-logo" src="assets/gmd-logo-metallic-dark.png"/><h1 class="welcome-title">MACHINE PASSPORT</h1><div class="welcome-byline">by GMD Engineering Solutions</div><h2 class="welcome-machine">PRENSA MECÁNICA 315 TONELADAS</h2><div class="welcome-asset">DEMO-PRN-001  ·  MINSTER E2-315</div><div aria-label="Áreas del Machine Passport" class="welcome-features"><div class="welcome-feature">IDENTIFICACIÓN</div><div class="welcome-feature">DOCUMENTACIÓN</div><div class="welcome-feature">MANTENIMIENTO</div><div class="welcome-feature">SEGURIDAD</div></div><button class="welcome-enter" id="gmd-enter" type="button">INGRESAR AL PASAPORTE</button><div class="welcome-footer"><span class="welcome-contact-label">CONTACTO</span><a class="welcome-contact-email" href="mailto:gmdengineeringsolutions@gmail.com">gmdengineeringsolutions@gmail.com</a></div></div></section><div aria-hidden="true" class="cursor-light"></div><div aria-hidden="true" class="cursor-core"></div>
 <div class="top-line"></div>
 <!-- HEADER -->
@@ -748,10 +766,6 @@ body{
 </div></div></div>
 </div>
 
-<div class="demo-disclosure" role="note" aria-label="Aviso de demostración">
-  <span class="demo-disclosure-icon" aria-hidden="true">ⓘ</span>
-  <span><strong>DEMOSTRACIÓN · DATOS FICTICIOS.</strong> Identificadores, números de serie, responsables, registros, estados y métricas son ilustrativos. No representan una evaluación real ni deben utilizarse para autorizar operación, mantenimiento o cumplimiento.</span>
-</div>
 \n<!-- TABS -->
 <nav class="tabs-bar">
 <button class="tab-btn active" data-tab="descripcion">📋 Descripción</button>
@@ -1056,7 +1070,10 @@ body{
 <div style="margin-top:10px;font-size:10px;color:var(--dim)"></div>
 </div>
 </div></aside></div></div><!-- /content -->
-<footer class="page-footer"><div class="footer-meta">Pasaporte técnico gestionado por GMD Engineering Solutions · Diseñador industrial: Jorge Vallejo</div><div class="footer-logo"><img alt="GMD Engineering Solutions — emblema metálico dorado" src="assets/gmd-logo-metallic-dark.png"/></div></footer>
+<footer class="page-footer"><div class="footer-meta">Pasaporte técnico gestionado por GMD Engineering Solutions · Diseñador industrial: Jorge Vallejo</div><div class="footer-logo"><img alt="GMD Engineering Solutions — emblema metálico dorado" src="assets/gmd-logo-metallic-dark.png"/></div></footer><div aria-label="Aviso de demostración" class="demo-disclosure" role="note">
+<span aria-hidden="true" class="demo-disclosure-icon">ⓘ</span>
+<span><strong>DEMOSTRACIÓN · DATOS FICTICIOS.</strong> Identificadores, números de serie, responsables, registros, estados y métricas son ilustrativos. No representan una evaluación real ni deben utilizarse para autorizar operación, mantenimiento o cumplimiento.</span>
+</div>
 <div class="success-toast" id="successToast"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
