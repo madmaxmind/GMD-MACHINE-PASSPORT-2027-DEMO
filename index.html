@@ -683,7 +683,57 @@ body{
   .welcome-contact-email{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){.welcome-contact-email{transition:none}}
-</style></head>
+</style>
+<style id="gmd-demo-quality-and-mobile-scroll">
+.demo-disclosure{
+  display:flex;align-items:flex-start;gap:10px;
+  margin:0;padding:10px clamp(12px,2vw,28px);
+  background:rgba(245,158,11,.12);
+  border-top:1px solid rgba(245,158,11,.24);
+  border-bottom:1px solid rgba(245,158,11,.24);
+  color:#F5D9A0;font-size:11px;line-height:1.45;
+}
+.demo-disclosure strong{color:#FFD27A;letter-spacing:.06em}
+.demo-disclosure-icon{font-size:16px;line-height:1;flex:0 0 auto;color:#FFC15C}
+.asset-media-disclosure,.demo-doc-note{
+  margin:0 0 12px;padding:9px 11px;border-radius:7px;
+  background:rgba(37,134,255,.08);border:1px solid rgba(115,163,220,.18);
+  color:var(--mid);font-size:10px;line-height:1.45;
+}
+.demo-doc-note{margin:0 0 12px}
+.dynamic-countdown{font-weight:700;color:#F5C46B}
+@media (max-width:760px),(pointer:coarse){
+  html,body{
+    height:auto!important;min-height:100%!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    overscroll-behavior-y:auto!important;
+  }
+  body{
+    display:block!important;height:auto!important;min-height:100dvh!important;
+    overflow:visible!important;
+  }
+  body.welcome-open{height:100dvh!important;overflow:hidden!important}
+  .content{
+    display:block!important;flex:0 0 auto!important;
+    width:100%!important;height:auto!important;min-height:0!important;
+    max-height:none!important;overflow:visible!important;
+    overflow-y:visible!important;overscroll-behavior: auto!important;
+    -webkit-overflow-scrolling:touch;touch-action:pan-y!important;
+  }
+  .workspace-layout,.workspace-main{height:auto!important;min-height:0!important;overflow:visible!important}
+  .tab-panel{overflow:visible!important}
+  .asset-visual{position:relative!important;top:auto!important}
+  .page-footer{position:relative!important}
+  body,.content,.workspace-layout,.workspace-main,.tab-panel{
+    touch-action:pan-y!important;
+  }
+  #stl-canvas, #threeCanvas{touch-action:none}
+}
+@media (max-width:480px){
+  .demo-disclosure{font-size:10px;padding:9px 10px}
+}
+</style>
+</head>
 <body><section aria-label="Bienvenida a GMD Machine Passport" class="gmd-welcome" id="gmd-welcome"><div class="welcome-inner"><img alt="GMD Engineering Solutions" class="welcome-logo" src="assets/gmd-logo-metallic-dark.png"/><h1 class="welcome-title">MACHINE PASSPORT</h1><div class="welcome-byline">by GMD Engineering Solutions</div><h2 class="welcome-machine">PRENSA MECÁNICA 315 TONELADAS</h2><div class="welcome-asset">DEMO-PRN-001  ·  MINSTER E2-315</div><div aria-label="Áreas del Machine Passport" class="welcome-features"><div class="welcome-feature">IDENTIFICACIÓN</div><div class="welcome-feature">DOCUMENTACIÓN</div><div class="welcome-feature">MANTENIMIENTO</div><div class="welcome-feature">SEGURIDAD</div></div><button class="welcome-enter" id="gmd-enter" type="button">INGRESAR AL PASAPORTE</button><div class="welcome-footer"><span class="welcome-contact-label">CONTACTO</span><a class="welcome-contact-email" href="mailto:gmdengineeringsolutions@gmail.com">gmdengineeringsolutions@gmail.com</a></div></div></section><div aria-hidden="true" class="cursor-light"></div><div aria-hidden="true" class="cursor-core"></div>
 <div class="top-line"></div>
 <!-- HEADER -->
@@ -697,7 +747,12 @@ body{
 </div>
 </div></div></div>
 </div>
-<!-- TABS -->
+
+<div class="demo-disclosure" role="note" aria-label="Aviso de demostración">
+  <span class="demo-disclosure-icon" aria-hidden="true">ⓘ</span>
+  <span><strong>DEMOSTRACIÓN · DATOS FICTICIOS.</strong> Identificadores, números de serie, responsables, registros, estados y métricas son ilustrativos. No representan una evaluación real ni deben utilizarse para autorizar operación, mantenimiento o cumplimiento.</span>
+</div>
+\n<!-- TABS -->
 <nav class="tabs-bar">
 <button class="tab-btn active" data-tab="descripcion">📋 Descripción</button>
 <button class="tab-btn" data-tab="mantenimiento">🔧 Mantenimiento</button><button class="tab-btn" data-tab="seguridad">🛡 Seguridad</button>
@@ -716,7 +771,7 @@ body{
 <li class="bullet"><div class="bullet-num">02</div><div class="bullet-text"><strong>Embrague/freno neumático Cat. 4</strong> — ISO 13849. Tiempo de respuesta &lt;30 ms. Componente más crítico del equipo.</div></li>
 <li class="bullet"><div class="bullet-num">03</div><div class="bullet-text"><strong>Velocidad variable 20–60 SPM</strong> — Control electrónico optimizable por material y espesor.</div></li>
 <li class="bullet"><div class="bullet-num">04</div><div class="bullet-text"><strong>Protección hidráulica de sobrecarga</strong> — Disparo automático a 350 ton. Protege herramental.</div></li>
-<li class="bullet"><div class="bullet-num">05</div><div class="bullet-text"><strong>Sistema de seguridad dual</strong> — Cortinas SICK C4000 + bimanual Cat. 4. Certificación IATF vigente.</div></li>
+<li class="bullet"><div class="bullet-num">05</div><div class="bullet-text"><strong>Sistema de seguridad dual</strong> — Cortinas SICK C4000 + mando bimanual Cat. 4. La condición debe respaldarse con pruebas funcionales y evidencia técnica vigente.</div></li>
 </ul>
 </div>
 </div>
@@ -770,17 +825,17 @@ body{
 <div class="priority-kicker">AVISOS DE MANTENIMIENTO · ACCIÓN REQUERIDA</div>
 <div class="priority-item priority-due">
 <span class="priority-icon">!</span>
-<div><strong>Preparar cambio de aceite hidráulico ISO VG46</strong><small>En 2 días · 28 dic 2026 · Preparar 120 L de aceite y filtro de retorno; coordinar paro.</small></div>
+<div><strong>Preparar cambio de aceite hidráulico ISO VG46</strong><small><span class="dynamic-countdown" data-due-date="2026-12-30">Calculando fecha…</span> · 30 dic 2026 · Preparar 120 L de aceite y filtro de retorno; coordinar paro.</small></div>
 <span class="priority-state">POR VENCER</span>
 </div>
 <div class="priority-item">
 <span class="priority-icon">◷</span>
-<div><strong>Programar lubricación de cigüeñal y guías</strong><small>En 10 días · 05 ene 2027 · Confirmar grasa, puntos de aplicación y ventana de intervención.</small></div>
+<div><strong>Programar lubricación de cigüeñal y guías</strong><small><span class="dynamic-countdown" data-due-date="2027-01-05">Calculando fecha…</span> · 05 ene 2027 · Confirmar grasa, puntos de aplicación y ventana de intervención.</small></div>
 <span class="priority-state">PLANIFICAR</span>
 </div>
 <div class="priority-item">
 <span class="priority-icon">◷</span>
-<div><strong>Preparar inspección de embrague / freno</strong><small>En 17 días · 12 ene 2027 · Verificar espesor, holgura y respuesta; documentar mediciones.</small></div>
+<div><strong>Preparar inspección de embrague / freno</strong><small><span class="dynamic-countdown" data-due-date="2027-01-12">Calculando fecha…</span> · 12 ene 2027 · Verificar espesor, holgura y respuesta; documentar mediciones.</small></div>
 <span class="priority-state">PLANIFICAR</span>
 </div>
 </div><div class="cal-wrap mb-16">
@@ -806,7 +861,7 @@ body{
 <thead><tr><th>Fecha</th><th>Tipo</th><th>Descripción</th><th></th></tr></thead>
 <tbody>
 <tr><td style="font-family:var(--mono);font-size:10px;color:var(--mid);white-space:nowrap">05-May-26</td><td><span class="htag htag-pm">PM</span></td><td>Cambio aceite ISO VG46 · 120 L · filtro retorno</td><td><span class="htag htag-ok">✓</span></td></tr>
-<tr><td style="font-family:var(--mono);font-size:10px;color:var(--mid);white-space:nowrap">28-Abr-26</td><td><span class="htag htag-cal">CAL</span></td><td>Calibración SICK + Pilz · Certificado IATF</td><td><span class="htag htag-ok">✓</span></td></tr>
+<tr><td style="font-family:var(--mono);font-size:10px;color:var(--mid);white-space:nowrap">28-Abr-26</td><td><span class="htag htag-cal">CAL</span></td><td>Prueba funcional SICK + Pilz · registro de verificación</td><td><span class="htag htag-ok">✓</span></td></tr>
 <tr><td style="font-family:var(--mono);font-size:10px;color:var(--mid);white-space:nowrap">10-Abr-26</td><td><span class="htag htag-pm">PM</span></td><td>Lubricación cigüeñal + guías + ajuste matriz 4B</td><td><span class="htag htag-ok">✓</span></td></tr>
 <tr><td style="font-family:var(--mono);font-size:10px;color:var(--mid);white-space:nowrap">22-Mar-26</td><td><span class="htag htag-insp">INSP</span></td><td>Desgaste embrague/freno: 8.2 mm (mín 7.0 mm)</td><td><span class="htag htag-ok">✓</span></td></tr>
 <tr><td style="font-family:var(--mono);font-size:10px;color:var(--mid);white-space:nowrap">14-Feb-26</td><td><span class="htag htag-cm">CM</span></td><td>Reemplazo válvula alivio hidráulico · paro 4 hrs</td><td><span class="htag htag-ok">✓</span></td></tr>
@@ -902,9 +957,9 @@ body{
 <tr><td>Pastillas embrague/freno</td><td style="color:var(--green)">2 juegos</td><td>1</td><td><span class="stock-alert sa-ok">✓ OK</span></td></tr>
 <tr><td>Filtro hidráulico retorno</td><td style="color:var(--green)">3 pzas</td><td>2</td><td><span class="stock-alert sa-ok">✓ OK</span></td></tr>
 <tr><td>Filtro hidráulico presión</td><td style="color:var(--yellow)">1 pza</td><td>2</td><td><span class="stock-alert sa-low">⚠ Bajo</span></td></tr>
-<tr><td>Válvula alivio hidráulica</td><td style="color:var(--red)">0 pzas</td><td>1</td><td><button class="stock-alert sa-buy" onclick="showToast('✓ Solicitud enviada a Compras: Válvula alivio hidráulica')">🛒 Solicitar</button></td></tr>
+<tr><td>Válvula alivio hidráulica</td><td style="color:var(--red)">0 pzas</td><td>1</td><td><button class="stock-alert sa-buy" onclick="showToast('SIMULACIÓN: requisición de válvula de alivio. No se envió a Compras.')">🛒 Solicitar</button></td></tr>
 <tr><td>Sello cilindro principal</td><td style="color:var(--green)">1 kit</td><td>1</td><td><span class="stock-alert sa-ok">✓ OK</span></td></tr>
-<tr><td>Cojinetes cigüeñal (par)</td><td style="color:var(--red)">0 pzas</td><td>1 par</td><td><button class="stock-alert sa-buy" onclick="showToast('✓ Solicitud enviada a Compras: Cojinetes cigüeñal')">🛒 Solicitar</button></td></tr>
+<tr><td>Cojinetes cigüeñal (par)</td><td style="color:var(--red)">0 pzas</td><td>1 par</td><td><button class="stock-alert sa-buy" onclick="showToast('SIMULACIÓN: requisición de cojinetes cigüeñal. No se envió a Compras.')">🛒 Solicitar</button></td></tr>
 </tbody>
 </table>
 </div>
@@ -915,14 +970,14 @@ body{
 </div>
 </div>
 </div><div class="tab-panel" id="tab-manuales">
-<div class="sec-head">Documentación técnica</div>
+<div class="sec-head">Documentación técnica</div><div class="demo-doc-note">Documentos de referencia de demostración: los archivos fuente OEM o de planta no están adjuntos. Los botones informan esta condición; incorpora únicamente documentos autorizados.</div>
 <div class="man-grid">
 <div class="man-card"><div class="man-icon-wrap">📘<span class="man-type-badge">PDF</span></div><div class="man-name">Manual de Operación</div><div class="man-meta">Minster E2 · Rev. 3.1 · ES/EN</div><button class="man-dl">⬇ Descargar</button></div>
 <div class="man-card"><div class="man-icon-wrap">🔧<span class="man-type-badge">PDF</span></div><div class="man-name">Manual de Mantenimiento</div><div class="man-meta">Preventivo y correctivo · OEM</div><button class="man-dl">⬇ Descargar</button></div>
 <div class="man-card"><div class="man-icon-wrap">⚡<span class="man-type-badge">PDF</span></div><div class="man-name">Diagrama Eléctrico</div><div class="man-meta">Panel de control · Rev. 2.0</div><button class="man-dl">⬇ Descargar</button></div>
 <div class="man-card"><div class="man-icon-wrap">🛡<span class="man-type-badge">PDF</span></div><div class="man-name">Análisis de Riesgo</div><div class="man-meta">ISO 12100 · GMD-RA-PRN-001</div><button class="man-dl">⬇ Descargar</button></div>
 <div class="man-card"><div class="man-icon-wrap">🔒<span class="man-type-badge">PDF</span></div><div class="man-name">Procedimiento LOTO</div><div class="man-meta">PRN-001 · Rev. 1.0</div><button class="man-dl">⬇ Descargar</button></div>
-<div class="man-card man-add" onclick="document.getElementById('manualUpload').click()"><div class="man-icon-wrap" style="font-size:28px;opacity:.4">＋</div><div class="man-name" style="color:var(--dim)">Subir documento</div><div class="man-meta">PDF · DOC · XLS · MP4</div><input id="manualUpload" style="display:none" type="file"/></div>
+<div class="man-card man-add" onclick="document.getElementById('manualUpload').click()"><div class="man-icon-wrap" style="font-size:28px;opacity:.4">＋</div><div class="man-name" style="color:var(--dim)">Subir documento</div><div class="man-meta">PDF · DOC · XLS · MP4 · solo esta sesión</div><input id="manualUpload" style="display:none" type="file"/></div>
 </div>
 </div><div class="tab-panel" id="tab-visor3d">
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
@@ -958,6 +1013,7 @@ body{
 <div class="dcard-title">Vista del activo</div>
 </div>
 <div class="dcard-body">
+<div class="asset-media-disclosure">Material gráfico ilustrativo de esta demostración. Antes de publicar o distribuir, sustituir por fotografías propias o contar con autorización expresa del titular de los derechos y del fabricante, cuando corresponda.</div>
 <div aria-live="polite" class="gallery-carousel" id="galleryGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
 <!-- vistas demo -->
 <div class="gal-slot gallery-slide" data-loaded="1" id="gslot-frontal" onclick="triggerSlot('frontal')">
@@ -1037,7 +1093,7 @@ const EVENTS={
   '2026-08-25':['pm·Guías laterales'],
   '2026-09-23':['cal·Sistema seguridad'],
   '2026-11-28':['pm·Cambio aceite'],
-  '2026-12-28':['pm·Cambio aceite ISO VG46'],
+  '2026-12-30':['pm·Cambio aceite ISO VG46'],
   '2027-01-05':['pm·Lubricación cigüeñal'],
   '2027-01-12':['insp·Inspección embrague/freno'],
   '2027-01-19':['pm·Filtros hidráulicos'],
@@ -1049,7 +1105,7 @@ const EVENTS={
   '2026-02-14':['cm·Válvula alivio'],
 };
 const MONTHS=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-let calDate=new Date(2026,11,1);
+let calDate=new Date(new Date().getFullYear(),new Date().getMonth(),1);
 
 function renderCal(){
   const y=calDate.getFullYear(),m=calDate.getMonth();
@@ -1086,6 +1142,11 @@ let scene,camera,renderer,mesh,isWireframe=false;
 let isDragging=false,prevMouse={x:0,y:0},rotX=0,rotY=0,touchDist=0,touchStart={x:0,y:0};
 
 function initThree(){
+  if(typeof THREE==='undefined'){
+    const placeholder=document.getElementById('stlPlaceholder');
+    if(placeholder) placeholder.innerHTML='<div style="font-size:42px;margin-bottom:10px">🧊</div><div style="font-weight:800;color:var(--gold);margin-bottom:6px">VISOR 3D NO DISPONIBLE</div><div style="font-size:11px">No se pudo cargar la biblioteca gráfica. Verifica la conexión e inténtalo de nuevo.</div>';
+    return;
+  }
   const canvas=document.getElementById('threeCanvas');
   const cont=document.getElementById('stl-canvas');
   const W=cont.clientWidth,H=Math.max(cont.clientHeight,300);
@@ -1156,12 +1217,12 @@ cvs.addEventListener('touchmove',e=>{
 cvs.addEventListener('dragover',e=>e.preventDefault());
 cvs.addEventListener('drop',e=>{
   e.preventDefault();const f=e.dataTransfer.files[0];
-  if(f&&f.name.toLowerCase().endsWith('.stl')){document.getElementById('stlFileName').textContent=f.name;f.arrayBuffer().then(buf=>{if(!renderer)initThree();loadSTL(buf);});}
+  if(f&&f.name.toLowerCase().endsWith('.stl')){document.getElementById('stlFileName').textContent=f.name;f.arrayBuffer().then(buf=>{if(!renderer)initThree();if(!renderer)return;loadSTL(buf);});}
 });
 document.getElementById('stlFile').addEventListener('change',function(){
   if(!this.files[0])return;
   document.getElementById('stlFileName').textContent=this.files[0].name;
-  this.files[0].arrayBuffer().then(buf=>{if(!renderer)initThree();loadSTL(buf);});
+  this.files[0].arrayBuffer().then(buf=>{if(!renderer)initThree();if(!renderer)return;loadSTL(buf);});
 });
 function toggleWireframe(){if(!mesh)return;isWireframe=!isWireframe;mesh.material.wireframe=isWireframe;renderer.render(scene,camera);}
 function resetCamera(){if(!mesh)return;rotX=0;rotY=0;mesh.rotation.set(0,0,0);camera.position.set(0,0,5);renderer.render(scene,camera);}
@@ -1356,5 +1417,27 @@ renderGallery();
    window.setTimeout(()=>screen.remove(),700);
  });
 })();
-</script></body>
+</script>
+<script id="gmd-dynamic-maintenance-dates">
+(() => {
+  const pad=n=>String(n).padStart(2,'0');
+    function refreshCountdowns(){
+    const now=new Date();
+    const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    document.querySelectorAll('.dynamic-countdown[data-due-date]').forEach(el=>{
+      const parts=el.dataset.dueDate.split('-').map(Number);
+      const due=new Date(parts[0],parts[1]-1,parts[2]);
+      const days=Math.round((Date.UTC(due.getFullYear(),due.getMonth(),due.getDate())-Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()))/86400000);
+      if(days<0) el.textContent=`Vencido hace ${Math.abs(days)} ${Math.abs(days)===1?'día':'días'}`;
+      else if(days===0) el.textContent='Vence hoy';
+      else if(days===1) el.textContent='Falta 1 día';
+      else el.textContent=`En ${days} días`;
+      el.setAttribute('aria-label',el.textContent);
+    });
+  }
+  refreshCountdowns();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCountdowns()});
+})();
+</script>
+</body>
 </html>
